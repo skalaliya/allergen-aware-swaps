@@ -1,0 +1,313 @@
+:root {
+  --ink: #191919;
+  --quiet: #5d5a52;
+  --paper: #fbfaf6;
+  --line: #d9d5c9;
+  --ticket: #ffd52e;
+  --bad: #b3261e;
+  --maybe: #8a5300;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+main,
+footer,
+.warning {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem 0.75rem;
+}
+.brand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.brand span {
+  background: var(--ticket);
+  padding: 0.1em 0.35em;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+nav a {
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover {
+  border-color: var(--line);
+}
+nav a[aria-current] {
+  border-color: var(--ink);
+}
+.warning {
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+main {
+  min-height: 70vh;
+  padding-block: 1rem 4rem;
+}
+.avoid {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.avoid legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.avoid input {
+  position: absolute;
+  opacity: 0;
+}
+.avoid span {
+  display: block;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+.avoid input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.avoid input:focus-visible + span,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #2f6fed;
+  outline-offset: 2px;
+}
+.avoid .traces {
+  flex-basis: 100%;
+}
+.avoid .traces span {
+  display: inline-block;
+}
+.search {
+  display: block;
+  font-weight: 600;
+}
+.search input,
+.search textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-weight: 400;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+}
+.matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  background: #fff;
+}
+.matches button {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.matches button:hover {
+  background: #f1eee4;
+}
+small,
+.quiet {
+  color: var(--quiet);
+}
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 2rem 0 0.25rem;
+}
+h2 {
+  font-size: 1.15rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.picked p {
+  margin: 0.25rem 0;
+}
+.bad {
+  color: var(--bad);
+}
+.bad::first-letter {
+  text-transform: uppercase;
+}
+.ingredients {
+  max-width: 68ch;
+  max-height: 11rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  color: var(--quiet);
+}
+mark {
+  background: none;
+  color: var(--bad);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.tickets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+.tickets button {
+  width: 100%;
+  height: 100%;
+  min-height: 8.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ticket);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tickets button:hover {
+  background: #ffdf5e;
+}
+.tickets b {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.tickets em {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-style: normal;
+  font-size: 0.85rem;
+}
+.left-out {
+  margin-top: 2rem;
+}
+.left-out summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.left-out ul {
+  list-style: none;
+  padding: 0;
+}
+.left-out li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.left-out span {
+  display: block;
+  font-size: 0.95rem;
+}
+.left-out span::first-letter {
+  text-transform: uppercase;
+}
+[data-finding="declared"] :is(span, td:nth-child(2)) {
+  color: var(--bad);
+}
+[data-finding="suspected"] :is(span, td:nth-child(2)),
+[data-finding="traces"] :is(span, td:nth-child(2)) {
+  color: var(--maybe);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+thead th {
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+tbody tr {
+  border-top: 1px solid var(--line);
+}
+.reading {
+  margin-top: 1.5rem;
+}
+.proof {
+  max-width: 46rem;
+}
+.proof h1 {
+  margin-top: 1rem;
+}
+.bars th {
+  width: 14rem;
+}
+.bars i {
+  display: block;
+  height: 1.4rem;
+  min-width: 2px;
+  background: var(--ink);
+}
+.bars tr:last-child i {
+  background: var(--ticket);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.number,
+.numbers td {
+  font-variant-numeric: tabular-nums;
+}
+.number {
+  width: 4rem;
+  text-align: right;
+}
+footer {
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+@media (max-width: 40rem) {
+  .bars th {
+    width: 8rem;
+  }
+  .numbers {
+    font-size: 0.85rem;
+  }
+}

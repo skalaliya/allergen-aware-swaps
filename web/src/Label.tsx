@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Shop } from "./data";
 import { Evidence } from "./Evidence";
+import { ingredientsOf } from "./lib/readable";
 
 // A real one, spelling mistakes included: this is what a phone photo of a packet turns into.
 const EXAMPLE =
@@ -22,7 +23,7 @@ export function Label({ shop, avoid, acceptTraces }: Props) {
       ...statement.contains,
       ...shop.find(statement.rest).map((h) => h.allergen),
     ]);
-    const scores = shop.predict(statement.before);
+    const scores = shop.predict(ingredientsOf(statement));
     return avoid.map((bit) => {
       const key = shop.keys[bit]!;
       const score = scores[key];
@@ -31,22 +32,27 @@ export function Label({ shop, avoid, acceptTraces }: Props) {
       if (named.has(key)) [answer, state] = ["Named on the label", "declared"];
       else if (score !== undefined && score >= shop.threshold)
         [answer, state] = ["Not named, but the model suspects it", "suspected"];
-      else if (statement.mayContain.includes(key) && !acceptTraces)
-        [answer, state] = ["May contain", "traces"];
+      else if (statement.mayContain.includes(key))
+        [answer, state] = [acceptTraces ? "May contain (you accept this)" : "May contain", "traces"];
       return { key, label: shop.labels[bit]!, answer, state, score };
     });
   }, [text, shop, avoid, acceptTraces]);
 
-  const enough = (text.match(/,/g)?.length ?? 0) >= 2;
+  const readable = shop.readable(text);
 
   return (
     <>
+      <h1 className="only-heard">Read a label</h1>
       <label className="search">
         Paste an ingredient list
         <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
-      {!enough && <p className="quiet">That is too short to judge. Paste the whole list.</p>}
-      {enough && (
+      {!readable && (
+        <p role="status">
+          This cannot be judged. It needs at least three ingredients, separated by commas, in English.
+        </p>
+      )}
+      {readable && (
         <>
           <table className="reading">
             <thead>

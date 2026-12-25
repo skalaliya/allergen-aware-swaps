@@ -32,9 +32,9 @@ class Allergen:
     @cached_property
     def pattern(self) -> re.Pattern:
         # The exceptions come first in the alternation, so "coconut milk" is consumed whole and
-        # its "milk" is never looked at.
+        # its "milk" is never looked at. "Egg free range" is about hens, not about being egg free.
         return re.compile(
-            rf"\b(?:(?P<skip>{_any_of(self.exceptions)})|(?P<word>{_any_of(self.words)}))(?:e?s)?\b",
+            rf"\b(?:(?P<skip>(?:{_any_of(self.exceptions)})(?!\s+range))|(?P<word>{_any_of(self.words)}))(?:e?s)?\b",
             re.IGNORECASE | re.ASCII,
         )
 

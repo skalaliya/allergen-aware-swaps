@@ -13,20 +13,25 @@ const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
 
 export function Proof() {
   const [results, setResults] = useState<Results>();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    openResults().then(setResults, () => undefined);
+    openResults().then(setResults, () => setFailed(true));
   }, []);
+  if (failed) return <p role="alert">The results did not load. Reload the page to try again.</p>;
   if (!results) return <p className="quiet">Loading the results…</p>;
 
   const { swaps, detection, coverage, test } = results;
   const worst = Math.max(...Object.values(swaps).map((s) => s.harmful_per_1000));
+  const rate = (method: string, allergen: string) =>
+    swaps[method]!.harmful_per_1000_by_allergen[allergen]!.toFixed(0);
   return (
     <article className="proof">
       <h1>Does a swap add the allergen?</h1>
       <p>
         {count(test.products)} products print a “Contains” statement. Each was swapped for its
         closest match, on behalf of a shopper who avoids something the first product does not
-        contain. The statement was hidden from every method and used only to mark the answer.
+        contain. The statement was used only to mark the answer. It was hidden from every method except
+        the database tags, which were probably made with it in view.
       </p>
       <h2>Swaps that added the allergen, per 1,000 offered</h2>
       <table className="bars">
@@ -42,6 +47,12 @@ export function Proof() {
           ))}
         </tbody>
       </table>
+      <p>
+        This is an average over ten allergens, and most products contain none of the rarer ones. For
+        a shopper who avoids soy it is {rate("no check", "soy")} with no check and{" "}
+        {rate("word list and model", "soy")} with both. For milk it is {rate("no check", "milk")} and{" "}
+        {rate("word list and model", "milk")}.
+      </p>
       <h2>Allergens missed when reading only the ingredients</h2>
       <table className="numbers">
         <thead>

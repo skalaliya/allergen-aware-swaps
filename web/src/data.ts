@@ -1,4 +1,5 @@
 import { makeModel, type ModelFile } from "./lib/model";
+import { isReadable } from "./lib/readable";
 import { makeReader } from "./lib/statement";
 import { type Detail, type Entry, type IndexRow, toEntries } from "./lib/swaps";
 import { makeFinder, type WordFile } from "./lib/words";
@@ -19,15 +20,18 @@ export interface Shop {
   find: ReturnType<typeof makeFinder>;
   read: ReturnType<typeof makeReader>;
   predict: ReturnType<typeof makeModel>;
+  readable: (text: string) => boolean;
   detail: (id: number) => Promise<Detail>;
 }
 
 export async function openShop(): Promise<Shop> {
-  const [rows, words, model] = await Promise.all([
+  const [rows, words, model, english] = await Promise.all([
     json<IndexRow[]>("index.json"),
     json<WordFile>("words.json"),
     json<ModelFile>("model.json"),
+    json<string[]>("english.json"),
   ]);
+  const known = new Set(english);
   const shards = new Map<number, Promise<Record<string, Detail>>>();
   return {
     entries: toEntries(rows),
@@ -37,10 +41,16 @@ export async function openShop(): Promise<Shop> {
     find: makeFinder(words),
     read: makeReader(words),
     predict: makeModel(model),
+    readable: (text) => isReadable(text, known),
     detail: async (id) => {
       const number = id % SHARDS;
       if (!shards.has(number)) shards.set(number, json(`products/${number}.json`));
-      return (await shards.get(number)!)[id]!;
+      try {
+        return (await shards.get(number)!)[id]!;
+      } catch (error) {
+        shards.delete(number); // so that the next try asks again
+        throw error;
+      }
     },
   };
 }
@@ -61,7 +71,7 @@ export interface Results {
   >;
   swaps: Record<
     string,
-    { offered: number; offered_share: number; harmful: number; harmful_per_1000: number }
+    { offered: number; offered_share: number; harmful: number; harmful_per_1000: number; harmful_per_1000_by_allergen: Record<string, number> }
   >;
 }
 

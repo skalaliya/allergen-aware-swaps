@@ -59,7 +59,7 @@ def run() -> None:
     products = [p for p in catalogue.load() if p.readable and p.name]
     training = labelled(products)
     model = train([p.label.before for p in training], answers(training))
-    probability = model.probabilities([p.label.before for p in products])
+    probability = model.probabilities([p.ingredients for p in products])
     limit = threshold()
 
     matrix = similar.vectors(products)
@@ -100,6 +100,7 @@ def run() -> None:
             for key, a in ALLERGENS.items()
         },
     )
+    _write(OUT / "english.json", sorted(catalogue.ENGLISH))
     _write(OUT / "index.json", index)
     for number, shard in enumerate(shards):
         _write(OUT / f"products/{number}.json", shard)
@@ -116,6 +117,7 @@ def run() -> None:
                 "contains": sorted(products[i].label.contains),
                 "mayContain": sorted(products[i].label.may_contain),
                 "before": products[i].label.before,
+                "ingredients": products[i].ingredients,
                 "words": [[h.allergen, h.word] for h in words.find(products[i].label.rest)],
                 "scores": [round(float(p), 4) for p in probability[i]],
             }

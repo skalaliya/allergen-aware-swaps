@@ -62,7 +62,8 @@ def labelled(products: list[Product]) -> list[Product]:
     return [
         p
         for p in products
-        if p.label.quote
+        if p.readable
+        and p.label.quote
         and all(re.match("contains", q, re.IGNORECASE) for q in p.label.quote.split(" / "))
         and p.label.before.count(",") >= 2
     ]

@@ -43,3 +43,21 @@ it("suspects a misspelled hazelnut that the word list cannot see", async () => {
   const row = within(screen.getByRole("table")).getByRole("row", { name: /Tree nuts/ });
   expect(row.textContent).toContain("the model suspects it");
 });
+
+it("still reports a trace that the shopper accepts", async () => {
+  location.hash = "#label";
+  render(<App />);
+  const box = await screen.findByRole("textbox");
+  fireEvent.change(box, { target: { value: "Sugar, cocoa, salt. May contain milk." } });
+  fireEvent.click(screen.getByLabelText(/May contain/));
+  expect(screen.getByText("May contain (you accept this)")).toBeTruthy();
+});
+
+it("says so when a label cannot be read", async () => {
+  location.hash = "#label";
+  render(<App />);
+  const box = await screen.findByRole("textbox");
+  fireEvent.change(box, { target: { value: "Cacahuètes grillées, sucre, huile végétale, sel" } });
+  expect(screen.getByText(/cannot be judged/)).toBeTruthy();
+  expect(screen.queryByRole("table")).toBeNull();
+});

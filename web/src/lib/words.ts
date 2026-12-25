@@ -30,7 +30,7 @@ export function makeFinder(file: WordFile): Finder {
   const patterns = Object.entries(file).flatMap(([allergen, spec]) => {
     // The exceptions come first, so "coconut milk" is consumed whole.
     const words = new RegExp(
-      `\\b(?:(?<skip>${anyOf(spec.not)})|(?<word>${anyOf(spec.words)}))(?:e?s)?\\b`,
+      `\\b(?:(?<skip>(?:${anyOf(spec.not)})(?!\\s+range))|(?<word>${anyOf(spec.words)}))(?:e?s)?\\b`,
       "gi",
     );
     const all = [{ allergen, pattern: words }];

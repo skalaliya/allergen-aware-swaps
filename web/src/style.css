@@ -88,7 +88,7 @@ main {
 .avoid span {
   display: block;
   padding: 0.35rem 0.8rem;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid #8b867a;
   border-radius: 4px;
   background: #fff;
   cursor: pointer;
@@ -310,4 +310,28 @@ footer {
   .numbers {
     font-size: 0.85rem;
   }
+}
+.tickets small {
+  color: inherit;
+  font-weight: 600;
+}
+.plain {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+h1:focus {
+  outline: none;
+}
+.only-heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

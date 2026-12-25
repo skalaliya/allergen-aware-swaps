@@ -44,3 +44,10 @@ def test_nothing_after_the_first_allergy_wording_reaches_the_evaluation():
 def test_text_without_a_statement_is_kept_whole():
     label = read("Rice, sugar, oil")
     assert not label.quote and label.before == label.rest == "Rice, sugar, oil"
+
+
+def test_wording_that_must_not_hide_an_ingredient():
+    assert not read("Made in Australia with milk, wheat flour, egg").may_contain
+    assert "milk" in read("Sugar, no added nuts, milk, soy").rest
+    shared = read("Rice. Made on equipment that also processes milk.")
+    assert shared.may_contain == {"milk"}

@@ -2,6 +2,7 @@ import itertools
 
 import pytest
 
+from swaps import catalogue
 from swaps.catalogue import Product
 from swaps.gate import Finding, judge
 
@@ -32,6 +33,19 @@ def test_nothing_found_needs_a_list_to_read():
 )
 def test_each_kind_of_evidence(text, tags, traces, suspected, expected):
     assert judge(product(text, tags, traces), suspected)["milk"] == expected
+
+
+def test_real_products_that_once_looked_fine():
+    """Each of these was offered to a shopper who avoids the allergen in it."""
+    products = {p.code: p for p in catalogue.load()}
+    for code, allergen in {
+        "9300652012217": "peanut",  # smooth peanut butter, label in French
+        "9317772107259": "peanut",
+        "9310072032092": "gluten",  # chocolate biscuits, label in French
+        "00000231": "peanut",  # peanut butter with the ingredients of a protein shake
+        "0955100575004": "soy",  # soy sauce whose text was cut short
+    }.items():
+        assert judge(products[code], set())[allergen] != Finding.NOT_FOUND, products[code].name
 
 
 def test_taking_evidence_away_never_makes_a_product_unreadable_and_fine():

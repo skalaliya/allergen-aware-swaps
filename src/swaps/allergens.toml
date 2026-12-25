@@ -12,14 +12,14 @@
 [gluten]
 label = "Wheat and gluten"
 names = ["gluten", "wheat", "barley", "rye", "oat", "spelt", "triticale", "wheat gluten", "cereals containing gluten", "gluten containing cereals"]
-words = ["wheatflour", "wheatgerm", "semolina", "durum", "bulgur", "bulghur", "couscous", "farro", "kamut", "seitan", "malt", "malted", "oatmeal", "breadcrumb", "bread crumb", "panko", "rusk", "filo", "bourghal", "freekeh", "atta", "maida", "suji", "wholemeal flour", "wholegrain flour", "plain flour", "bakers flour", "enriched flour"]
+words = ["wheaten", "wheatflour", "wheatgerm", "semolina", "durum", "bulgur", "bulghur", "couscous", "farro", "kamut", "seitan", "malt", "malted", "oatmeal", "breadcrumb", "bread crumb", "panko", "rusk", "filo", "bourghal", "burghul", "freekeh", "atta", "maida", "suji", "wholemeal flour", "wholegrain flour", "plain flour", "bakers flour", "enriched flour"]
 not = ["buckwheat", "gluten free", "free from gluten", "no gluten", "wheat free", "malt free", "corn malt", "malted rice"]
 
 [milk]
 label = "Milk"
 names = ["milk", "dairy", "milk product", "dairy product", "cow's milk", "cows milk", "lactose"]
-words = ["butter", "buttermilk", "butterfat", "cream", "cheese", "yoghurt", "yogurt", "whey", "casein", "caseinate", "ghee", "curd", "custard", "milkfat", "milk solid", "milk powder", "lactoglobulin", "lactalbumin", "mozzarella", "cheddar", "parmesan", "feta", "ricotta", "mascarpone", "paneer", "halloumi", "gouda", "brie", "camembert", "kefir", "quark", "creme fraiche", "dulce de leche", "fromage", "romano", "pecorino", "haloumi", "bocconcini", "sour cream", "skimmilk"]
-not = ["coconut milk", "coconut cream", "creamed coconut", "coconut milk powder", "coconut cream powder", "coconut yoghurt", "almond milk", "soy milk", "soya milk", "oat milk", "rice milk", "cashew milk", "macadamia milk", "hemp milk", "cocoa butter", "cacao butter", "shea butter", "mango butter", "nut butter", "peanut butter", "almond butter", "cashew butter", "apple butter", "butter bean", "cream of tartar", "butternut", "bean curd", "bean cream", "dairy free", "milk free", "lactose free", "milk thistle", "vegan butter", "vegan cheese", "creamed corn", "cream corn", "creamed honey", "butter lettuce", "buttercup", "custard powder", "custard apple"]
+words = ["butter", "buttermilk", "butterfat", "cream", "cheese", "yoghurt", "yogurt", "whey", "casein", "caseinate", "ghee", "curd", "custard", "milkfat", "milk solid", "milk powder", "lactoglobulin", "lactalbumin", "mozzarella", "cheddar", "parmesan", "feta", "ricotta", "mascarpone", "paneer", "halloumi", "gouda", "brie", "camembert", "kefir", "quark", "creme fraiche", "dulce de leche", "fromage", "romano", "pecorino", "haloumi", "bocconcini", "provolone", "sour cream", "skimmilk"]
+not = ["coconut milk", "coconut cream", "creamed coconut", "coconut milk powder", "coconut cream powder", "coconut yoghurt", "almond milk", "soy milk", "soya milk", "oat milk", "rice milk", "cashew milk", "macadamia milk", "hemp milk", "cocoa butter", "cacao butter", "shea butter", "mango butter", "nut butter", "peanut butter", "almond butter", "cashew butter", "apple butter", "butter bean", "cream of tartar", "butternut", "bean curd", "bean cream", "dairy free", "milk free", "lactose free", "milk thistle", "vegan butter", "vegan cheese", "creamed corn", "cream corn", "creamed honey", "butter lettuce", "buttercup", "custard apple"]
 
 [egg]
 label = "Egg"
@@ -42,7 +42,7 @@ not = ["peanut free", "free from peanut"]
 [tree_nut]
 label = "Tree nuts"
 names = ["tree nut", "treenut", "nut", "almond", "brazil nut", "cashew", "hazelnut", "macadamia", "pecan", "pistachio", "pine nut", "pinenut", "walnut"]
-words = ["marzipan", "praline", "gianduja", "frangipane", "filbert", "almondmeal", "almond meal", "cashewnut", "amaretti"]
+words = ["marzipan", "praline", "gianduja", "frangipane", "filbert", "almondmeal", "almond meal", "cashewnut", "nougat", "nutella", "amaretti"]
 not = ["coconut", "coco nut", "nutmeg", "butternut", "doughnut", "donut", "nut free", "free from nut", "tiger nut", "tigernut", "chestnut", "water chestnut", "kola nut", "cola nut", "soy nut", "corn nut", "ground nut", "pea nut", "palm nut"]
 
 [sesame]

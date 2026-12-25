@@ -11,7 +11,7 @@ export interface Statement {
 }
 
 const START =
-  /(?<may>\bmay\s*(?:also\s+)?contains?|\bmay\s*be\s+present|\b(?:contains?\s+)?traces?\s+of|\b(?:made|processed|produced|packed|manufactured)\s+(?:in|on)\b[^.]{0,80}?\b(?:contain(?:s|ing)?|handles?|process(?:es)?|uses?|with))\b|(?<free>\bfree\s+from|\bdoes\s+not\s+contain|\bcontains?\s+no|\bno\s+added)\b|(?<contains>\bcontains?)\b/gi;
+  /(?<may>\bmay\s*(?:also\s+)?contains?|\bmay\s*be\s+present|\b(?:contains?\s+)?traces?\s+of|\b(?:made|processed|produced|packed|manufactured)\s+(?:in|on)\b[^.]{0,60}?\b(?:facilit(?:y|ies)|equipment|lines?|machinery|plant|factory|premises|site|kitchen|bakery|environment|area)\b[^.]{0,60}?\b(?:contain(?:s|ing)?|handles?|process(?:es)?|uses?|with))\b|(?<free>\bfree\s+from|\bdoes\s+not\s+contain|\bcontains?\s+no|\bno\s+added)\b|(?<contains>\bcontains?)\b/gi;
 const FILLER =
   /(?:\s|[,:;&/()[\]*_\-–•]|\b(?:and|or|the|following|allergens?|ingredients?|cereals?|grains?|containing|products?|derivatives?|other|added|sources?|of|from|seeds?|kernels?|tree|as|found|traces?|also)\b)+/iy;
 const LIST_ENDS =
@@ -56,6 +56,12 @@ export function makeReader(file: WordFile): (text: string) => Statement {
     }
   }
 
+  function firstName(text: string, start: number): number {
+    const filler = matchAt(FILLER, text, start);
+    const position = start + (filler?.[0].length ?? 0);
+    return position + (matchAt(oneName, text, position)?.[0].length ?? 0);
+  }
+
   return (text) => {
     const contains = new Set<string>();
     const mayContain = new Set<string>();
@@ -64,8 +70,12 @@ export function makeReader(file: WordFile): (text: string) => Statement {
     let done = 0;
     for (const start of text.matchAll(START)) {
       if (start.index < done) continue;
-      const { found, end, after } = readList(text, start.index + start[0].length);
+      const from = start.index + start[0].length;
+      const list = readList(text, from);
+      const { found, after } = list;
+      let { end } = list;
       if (!found.length) continue;
+      if (/^no/i.test(start[0])) end = firstName(text, from);
       if (start.groups!.may || start.groups!.free) {
         if (start.groups!.may) found.forEach((key) => mayContain.add(key));
         ignored.push([start.index, end]);

@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { makeModel } from "./lib/model";
+import { englishShare, ingredientsOf, isReadable } from "./lib/readable";
 import { makeReader } from "./lib/statement";
 import { makeFinder } from "./lib/words";
 
@@ -13,11 +14,14 @@ const read = makeReader(wordFile);
 const find = makeFinder(wordFile);
 const predict = makeModel(load("public/data/model.json"));
 
+const english = new Set<string>(load("public/data/english.json"));
+
 interface Case {
   text: string;
   contains: string[];
   mayContain: string[];
   before: string;
+  ingredients: string;
   words: [string, string][];
   scores: number[];
 }
@@ -46,9 +50,21 @@ describe("the browser agrees with Python on real labels", () => {
 
   it("gives the same model scores to within one part in a thousand", () => {
     for (const c of cases) {
-      Object.values(predict(c.before)).forEach((score, i) =>
-        expect(Math.abs(score - c.scores[i]!), c.before).toBeLessThan(0.001),
+      const ingredients = ingredientsOf(read(c.text));
+      expect(ingredients).toBe(c.ingredients);
+      Object.values(predict(ingredients)).forEach((score, i) =>
+        expect(Math.abs(score - c.scores[i]!), c.text).toBeLessThan(0.001),
       );
     }
+  });
+
+  it("agrees that all of them can be read", () => {
+    for (const c of cases) expect(isReadable(c.text, english), c.text).toBe(true);
+  });
+
+  it("does not pretend to read French", () => {
+    const french = "Cacahuètes fraîchement grillées (90%), sucre, huile végétale, sel";
+    expect(englishShare(french, english)).toBe(0);
+    expect(isReadable(french, english)).toBe(false);
   });
 });

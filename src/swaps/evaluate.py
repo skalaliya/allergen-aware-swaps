@@ -6,6 +6,8 @@ own "Contains ..." statement is the answer key and is cut out of the text that a
 
 import itertools
 import json
+import re
+import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -22,8 +24,22 @@ THRESHOLDS = np.round(np.arange(0.05, 0.96, 0.05), 2)
 RESULTS = Path("reports/results.json")
 
 
+# One maker, many names on the packet. These share recipes and the wording of the statement.
+SNACK_BRANDS = {
+    "smiths", "twisties", "doritos", "red rock deli", "sunbites", "tostitos", "cheetos",
+    "burger rings", "grain waves", "lays", "nobbys", "parkers",
+}  # fmt: skip
+
+
+def brand_key(brand: str) -> str:
+    """The same key for "Arnott's", "Arnott\u2019s" and "Arnotts"."""
+    plain = unicodedata.normalize("NFKD", brand).encode("ascii", "ignore").decode().lower()
+    plain = " ".join(re.sub(r"[^a-z0-9 ]", "", plain.replace("-", " ")).split())
+    return "smiths" if plain in SNACK_BRANDS else plain
+
+
 def brands(products: list[Product]) -> np.ndarray:
-    """One group per brand. Products that share a recipe word for word share a group too."""
+    """One group per maker. Products that share a recipe word for word share a group too."""
     parent: dict[str, str] = {}
 
     def root(key: str) -> str:
@@ -31,11 +47,16 @@ def brands(products: list[Product]) -> np.ndarray:
             key = parent[key]
         return key
 
-    for p in products:
-        brand = "brand:" + (p.brand.lower() or p.code)
-        parent[root("text:" + p.label.before.lower()[:120])] = root(brand)
-    roots = [root("brand:" + (p.brand.lower() or p.code)) for p in products]
-    return np.unique(roots, return_inverse=True)[1]
+    keys = [brand_key(p.brand) or p.code for p in products]
+    for product, key in zip(products, keys):
+        parent[root("text:" + product.label.before.lower()[:120])] = root("brand:" + key)
+        # "Coles Finest" goes with "Coles".
+        words_in = key.split()
+        for size in range(1, len(words_in)):
+            shorter = " ".join(words_in[:size])
+            if len(shorter) >= 4 and shorter in keys:
+                parent[root("brand:" + key)] = root("brand:" + shorter)
+    return np.unique([root("brand:" + key) for key in keys], return_inverse=True)[1]
 
 
 def by_words(texts: list[str]) -> np.ndarray:
@@ -122,21 +143,24 @@ def swaps(products: list[Product], truth: np.ndarray, methods: dict[str, np.ndar
     found, scores = similar.nearest(matrix, np.arange(len(products)), 40)
     result = {}
     for name, flagged in methods.items():
-        asked = offered = harmful = 0
+        asked, offered, harmful = np.zeros((3, truth.shape[1]), dtype=int)
         for i in range(len(products)):
             options = found[i][scores[i] >= similar.CLOSE_ENOUGH]
             for a in np.flatnonzero(~truth[i]):
-                asked += 1
+                asked[a] += 1
                 allowed = options[~flagged[options, a]]
                 if len(allowed):
-                    offered += 1
-                    harmful += truth[allowed[0], a]
+                    offered[a] += 1
+                    harmful[a] += truth[allowed[0], a]
         result[name] = {
-            "asked": asked,
-            "offered": offered,
-            "offered_share": round(offered / asked, 4),
-            "harmful": int(harmful),
-            "harmful_per_1000": round(1000 * harmful / offered, 2),
+            "asked": int(asked.sum()),
+            "offered": int(offered.sum()),
+            "offered_share": round(offered.sum() / asked.sum(), 4),
+            "harmful": int(harmful.sum()),
+            "harmful_per_1000": round(1000 * harmful.sum() / offered.sum(), 2),
+            "harmful_per_1000_by_allergen": {
+                key: round(1000 * harmful[a] / offered[a], 1) for a, key in enumerate(LEARNED)
+            },
         }
     return result
 

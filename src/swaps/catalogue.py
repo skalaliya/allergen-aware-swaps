@@ -2,9 +2,11 @@
 
 import gzip
 import json
+import re
 import sys
 from dataclasses import dataclass
 from functools import cached_property
+from importlib.resources import files
 from pathlib import Path
 
 from . import statement
@@ -20,6 +22,10 @@ KEPT = (
     "allergens_tags",
     "traces_tags",
 )
+
+# Everyday words from English food labels.
+ENGLISH = frozenset(files(__package__).joinpath("english.txt").read_text("utf-8").split())
+ENOUGH_ENGLISH = 0.4
 
 # Open Food Facts tags for the allergen groups in allergens.toml.
 TAGS = {
@@ -38,6 +44,20 @@ TAGS = {
 }
 
 
+def english_share(text: str) -> float:
+    """The share of ingredients that hold at least one everyday English word.
+
+    The Australian listings include labels in French, Thai and more. To an English word list,
+    "cacahuètes" looks like nothing to worry about.
+    """
+    parts = [
+        found
+        for part in re.split(r"[,;:.()\[\]]", text.lower())
+        if (found := re.findall(r"[^\W\d_]+", part)) and max(map(len, found)) >= 3
+    ]
+    return sum(not ENGLISH.isdisjoint(part) for part in parts) / max(1, len(parts))
+
+
 @dataclass(frozen=True)
 class Product:
     code: str
@@ -52,10 +72,15 @@ class Product:
     def label(self) -> statement.Statement:
         return statement.read(self.text)
 
-    @property
+    @cached_property
     def readable(self) -> bool:
-        """Is there enough of an ingredient list to judge? A few words of marketing is not."""
-        return self.text.count(",") >= 2
+        """Can the word list judge this text? It has to be an ingredient list, and in English."""
+        return self.text.count(",") >= 2 and english_share(self.text) >= ENOUGH_ENGLISH
+
+    @property
+    def ingredients(self) -> str:
+        """What the model reads. Some labels open with the allergy wording, so skip past it."""
+        return self.label.before if self.label.before.count(",") >= 2 else self.label.rest
 
 
 def cut(lines, out: Path = SNAPSHOT) -> dict[str, int]:

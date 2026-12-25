@@ -15,7 +15,10 @@ def products():
 def test_no_brand_or_recipe_sits_on_both_sides_of_a_split(products):
     test = labelled(products)
     groups = evaluate.brands(test)
-    for key in (lambda p: p.brand.lower() or p.code, lambda p: p.label.before.lower()[:120]):
+    for key in (
+        lambda p: evaluate.brand_key(p.brand) or p.code,
+        lambda p: p.label.before.lower()[:120],
+    ):
         seen = {}
         for product, group in zip(test, groups):
             assert seen.setdefault(key(product), group) == group
@@ -47,3 +50,9 @@ def test_the_published_word_list_score_is_still_true(products):
     published = json.loads(evaluate.RESULTS.read_text())["detection"]["word list"]
     assert int((truth & ~listed).sum()) == published["missed"]
     assert int((listed & ~truth).sum()) == published["false_alarms"]
+
+
+def test_one_maker_with_many_spellings_is_one_group():
+    names = ["Arnott's", "Arnott\u2019s", "ARNOTTS", "Arnott`s"]
+    assert len({evaluate.brand_key(name) for name in names}) == 1
+    assert evaluate.brand_key("Red Rock Deli") == evaluate.brand_key("Smith\u2019s")

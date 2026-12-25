@@ -3,161 +3,161 @@
     "australian": 87643,
     "with_ingredients": 18113,
     "distinct": 17993,
-    "readable": 15167,
-    "with_statement": 3199,
-    "statement_pairs": 6066,
+    "readable": 13855,
+    "with_statement": 3207,
+    "statement_pairs": 6076,
     "statement_pairs_missing_from_tags": 433
   },
   "test": {
-    "products": 3001,
-    "brand_groups": 1324
+    "products": 2945,
+    "brand_groups": 1158
   },
   "thresholds": [
     0.3,
     0.3,
     0.3,
     0.3,
-    0.25
+    0.3
   ],
   "detection": {
     "database tags": {
-      "declared": 5775,
-      "missed": 384,
-      "recall": 0.9335,
+      "declared": 5692,
+      "missed": 357,
+      "recall": 0.9373,
       "recall_95": [
-        0.9178,
-        0.9474
+        0.921,
+        0.952
       ],
-      "false_alarms": 873,
-      "false_alarm_rate": 0.036,
-      "products_with_a_miss": 0.0773
+      "false_alarms": 865,
+      "false_alarm_rate": 0.0364,
+      "products_with_a_miss": 0.073
     },
     "word list": {
-      "declared": 5775,
-      "missed": 228,
-      "recall": 0.9605,
+      "declared": 5692,
+      "missed": 215,
+      "recall": 0.9622,
       "recall_95": [
-        0.9506,
-        0.9689
+        0.9448,
+        0.974
       ],
-      "false_alarms": 164,
-      "false_alarm_rate": 0.0068,
-      "products_with_a_miss": 0.0606
+      "false_alarms": 160,
+      "false_alarm_rate": 0.0067,
+      "products_with_a_miss": 0.0581
     },
     "model": {
-      "declared": 5775,
-      "missed": 427,
-      "recall": 0.9261,
+      "declared": 5692,
+      "missed": 451,
+      "recall": 0.9208,
       "recall_95": [
-        0.9156,
-        0.9358
+        0.9092,
+        0.9325
       ],
-      "false_alarms": 451,
+      "false_alarms": 443,
       "false_alarm_rate": 0.0186,
-      "products_with_a_miss": 0.1223
+      "products_with_a_miss": 0.1321
     },
     "word list and model": {
-      "declared": 5775,
-      "missed": 135,
-      "recall": 0.9766,
+      "declared": 5692,
+      "missed": 142,
+      "recall": 0.9751,
       "recall_95": [
-        0.9707,
-        0.9822
+        0.9658,
+        0.9826
       ],
-      "false_alarms": 544,
-      "false_alarm_rate": 0.0224,
-      "products_with_a_miss": 0.0373
+      "false_alarms": 529,
+      "false_alarm_rate": 0.0223,
+      "products_with_a_miss": 0.0397
     }
   },
   "by_allergen": {
     "gluten": {
-      "declared": 1377,
+      "declared": 1360,
       "database tags": {
-        "missed": 90,
-        "false_alarms": 54
+        "missed": 86,
+        "false_alarms": 52
       },
       "word list": {
-        "missed": 44,
-        "false_alarms": 35
+        "missed": 42,
+        "false_alarms": 31
       },
       "model": {
-        "missed": 52,
-        "false_alarms": 93
+        "missed": 60,
+        "false_alarms": 85
       },
       "word list and model": {
-        "missed": 25,
-        "false_alarms": 116
+        "missed": 29,
+        "false_alarms": 103
       }
     },
     "milk": {
-      "declared": 1690,
+      "declared": 1667,
       "database tags": {
-        "missed": 99,
-        "false_alarms": 83
+        "missed": 90,
+        "false_alarms": 81
       },
       "word list": {
         "missed": 29,
-        "false_alarms": 21
+        "false_alarms": 19
       },
       "model": {
-        "missed": 49,
-        "false_alarms": 117
+        "missed": 50,
+        "false_alarms": 124
       },
       "word list and model": {
-        "missed": 14,
-        "false_alarms": 127
+        "missed": 15,
+        "false_alarms": 132
       }
     },
     "egg": {
-      "declared": 316,
+      "declared": 312,
       "database tags": {
-        "missed": 18,
+        "missed": 16,
         "false_alarms": 91
       },
       "word list": {
         "missed": 7,
-        "false_alarms": 10
+        "false_alarms": 11
       },
       "model": {
-        "missed": 57,
-        "false_alarms": 16
+        "missed": 50,
+        "false_alarms": 14
       },
       "word list and model": {
-        "missed": 7,
-        "false_alarms": 20
+        "missed": 6,
+        "false_alarms": 18
       }
     },
     "soy": {
-      "declared": 1379,
+      "declared": 1361,
       "database tags": {
-        "missed": 90,
-        "false_alarms": 64
+        "missed": 85,
+        "false_alarms": 63
       },
       "word list": {
-        "missed": 71,
+        "missed": 66,
         "false_alarms": 23
       },
       "model": {
-        "missed": 62,
-        "false_alarms": 187
+        "missed": 74,
+        "false_alarms": 186
       },
       "word list and model": {
-        "missed": 30,
+        "missed": 38,
         "false_alarms": 189
       }
     },
     "peanut": {
-      "declared": 155,
+      "declared": 154,
       "database tags": {
         "missed": 10,
-        "false_alarms": 129
+        "false_alarms": 127
       },
       "word list": {
         "missed": 9,
         "false_alarms": 2
       },
       "model": {
-        "missed": 19,
+        "missed": 20,
         "false_alarms": 1
       },
       "word list and model": {
@@ -166,37 +166,37 @@
       }
     },
     "tree_nut": {
-      "declared": 313,
+      "declared": 309,
       "database tags": {
-        "missed": 32,
+        "missed": 31,
         "false_alarms": 168
       },
       "word list": {
         "missed": 22,
-        "false_alarms": 10
+        "false_alarms": 11
       },
       "model": {
-        "missed": 51,
-        "false_alarms": 8
+        "missed": 53,
+        "false_alarms": 9
       },
       "word list and model": {
         "missed": 17,
-        "false_alarms": 14
+        "false_alarms": 15
       }
     },
     "sesame": {
       "declared": 170,
       "database tags": {
         "missed": 10,
-        "false_alarms": 139
+        "false_alarms": 138
       },
       "word list": {
         "missed": 5,
         "false_alarms": 3
       },
       "model": {
-        "missed": 17,
-        "false_alarms": 2
+        "missed": 23,
+        "false_alarms": 3
       },
       "word list and model": {
         "missed": 4,
@@ -204,9 +204,9 @@
       }
     },
     "fish": {
-      "declared": 121,
+      "declared": 116,
       "database tags": {
-        "missed": 9,
+        "missed": 8,
         "false_alarms": 61
       },
       "word list": {
@@ -214,16 +214,16 @@
         "false_alarms": 15
       },
       "model": {
-        "missed": 39,
-        "false_alarms": 3
+        "missed": 42,
+        "false_alarms": 2
       },
       "word list and model": {
         "missed": 6,
-        "false_alarms": 18
+        "false_alarms": 17
       }
     },
     "shellfish": {
-      "declared": 34,
+      "declared": 33,
       "database tags": {
         "missed": 6,
         "false_alarms": 61
@@ -233,31 +233,31 @@
         "false_alarms": 5
       },
       "model": {
-        "missed": 23,
-        "false_alarms": 2
+        "missed": 25,
+        "false_alarms": 0
       },
       "word list and model": {
         "missed": 1,
-        "false_alarms": 7
+        "false_alarms": 5
       }
     },
     "sulphites": {
-      "declared": 220,
+      "declared": 210,
       "database tags": {
-        "missed": 20,
+        "missed": 15,
         "false_alarms": 23
       },
       "word list": {
-        "missed": 33,
+        "missed": 27,
         "false_alarms": 40
       },
       "model": {
-        "missed": 58,
-        "false_alarms": 22
+        "missed": 54,
+        "false_alarms": 19
       },
       "word list and model": {
-        "missed": 23,
-        "false_alarms": 48
+        "missed": 18,
+        "false_alarms": 45
       }
     }
   },
@@ -265,87 +265,147 @@
     {
       "from": 0,
       "to": 0.05,
-      "count": 21540,
+      "count": 21169,
       "predicted": 0.008,
       "observed": 0.005
     },
     {
       "from": 0.05,
       "to": 0.2,
-      "count": 2297,
-      "predicted": 0.1,
-      "observed": 0.093
+      "count": 2169,
+      "predicted": 0.101,
+      "observed": 0.105
     },
     {
       "from": 0.2,
       "to": 0.5,
-      "count": 921,
-      "predicted": 0.329,
-      "observed": 0.445
+      "count": 1004,
+      "predicted": 0.331,
+      "observed": 0.432
     },
     {
       "from": 0.5,
       "to": 0.8,
-      "count": 884,
-      "predicted": 0.665,
-      "observed": 0.834
+      "count": 837,
+      "predicted": 0.666,
+      "observed": 0.849
     },
     {
       "from": 0.8,
       "to": 0.95,
-      "count": 1139,
-      "predicted": 0.888,
-      "observed": 0.968
+      "count": 1128,
+      "predicted": 0.89,
+      "observed": 0.967
     },
     {
       "from": 0.95,
       "to": 1,
-      "count": 3229,
+      "count": 3143,
       "predicted": 0.99,
       "observed": 0.993
     }
   ],
   "swaps": {
     "no check": {
-      "asked": 24235,
-      "offered": 19178,
-      "offered_share": 0.7913,
-      "harmful": 1034,
-      "harmful_per_1000": 53.92
+      "asked": 23758,
+      "offered": 18814,
+      "offered_share": 0.7919,
+      "harmful": 1029,
+      "harmful_per_1000": 54.69,
+      "harmful_per_1000_by_allergen": {
+        "gluten": 163.3,
+        "milk": 186.1,
+        "egg": 45.3,
+        "soy": 215.9,
+        "peanut": 20.9,
+        "tree_nut": 36.0,
+        "sesame": 32.7,
+        "fish": 7.1,
+        "shellfish": 4.3,
+        "sulphites": 26.0
+      }
     },
     "database tags": {
-      "asked": 24235,
-      "offered": 18650,
+      "asked": 23758,
+      "offered": 18281,
       "offered_share": 0.7695,
-      "harmful": 74,
-      "harmful_per_1000": 3.97
+      "harmful": 73,
+      "harmful_per_1000": 3.99,
+      "harmful_per_1000_by_allergen": {
+        "gluten": 11.1,
+        "milk": 12.7,
+        "egg": 3.4,
+        "soy": 13.8,
+        "peanut": 1.4,
+        "tree_nut": 4.9,
+        "sesame": 1.8,
+        "fish": 0.5,
+        "shellfish": 1.7,
+        "sulphites": 1.8
+      }
     },
     "word list": {
-      "asked": 24235,
-      "offered": 18809,
-      "offered_share": 0.7761,
-      "harmful": 66,
-      "harmful_per_1000": 3.51
+      "asked": 23758,
+      "offered": 18443,
+      "offered_share": 0.7763,
+      "harmful": 65,
+      "harmful_per_1000": 3.52,
+      "harmful_per_1000_by_allergen": {
+        "gluten": 8.5,
+        "milk": 9.1,
+        "egg": 1.0,
+        "soy": 22.2,
+        "peanut": 1.8,
+        "tree_nut": 3.4,
+        "sesame": 0.0,
+        "fish": 1.8,
+        "shellfish": 0.4,
+        "sulphites": 1.4
+      }
     },
     "model": {
-      "asked": 24235,
-      "offered": 18788,
-      "offered_share": 0.7752,
-      "harmful": 177,
-      "harmful_per_1000": 9.42
+      "asked": 23758,
+      "offered": 18425,
+      "offered_share": 0.7755,
+      "harmful": 193,
+      "harmful_per_1000": 10.47,
+      "harmful_per_1000_by_allergen": {
+        "gluten": 19.5,
+        "milk": 21.9,
+        "egg": 6.8,
+        "soy": 40.8,
+        "peanut": 5.0,
+        "tree_nut": 9.2,
+        "sesame": 11.4,
+        "fish": 4.5,
+        "shellfish": 3.0,
+        "sulphites": 8.7
+      }
     },
     "word list and model": {
-      "asked": 24235,
-      "offered": 18728,
-      "offered_share": 0.7728,
-      "harmful": 43,
-      "harmful_per_1000": 2.3
+      "asked": 23758,
+      "offered": 18364,
+      "offered_share": 0.773,
+      "harmful": 52,
+      "harmful_per_1000": 2.83,
+      "harmful_per_1000_by_allergen": {
+        "gluten": 7.7,
+        "milk": 7.0,
+        "egg": 1.0,
+        "soy": 17.9,
+        "peanut": 1.4,
+        "tree_nut": 2.4,
+        "sesame": 0.0,
+        "fish": 1.8,
+        "shellfish": 0.4,
+        "sulphites": 0.9
+      }
     }
   },
   "relevance": {
-    "products": 8064,
-    "same_exact_category": 0.29,
-    "related_category": 0.851,
-    "related_by_chance": 0.178
+    "products": 7398,
+    "same_exact_category": 0.292,
+    "related_category": 0.852,
+    "related_by_chance": 0.174
   }
 }

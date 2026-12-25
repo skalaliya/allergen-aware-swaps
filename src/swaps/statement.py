@@ -17,7 +17,9 @@ _NAME = "|".join(
 )
 _START = re.compile(
     r"(?P<may>\bmay\s*(?:also\s+)?contains?|\bmay\s*be\s+present|\b(?:contains?\s+)?traces?\s+of"
-    r"|\b(?:made|processed|produced|packed|manufactured)\s+(?:in|on)\b[^.]{0,80}?"
+    r"|\b(?:made|processed|produced|packed|manufactured)\s+(?:in|on)\b[^.]{0,60}?"
+    r"\b(?:facilit(?:y|ies)|equipment|lines?|machinery|plant|factory|premises|site|kitchen|bakery"
+    r"|environment|area)\b[^.]{0,60}?"
     r"\b(?:contain(?:s|ing)?|handles?|process(?:es)?|uses?|with))\b"
     r"|(?P<free>\bfree\s+from|\bdoes\s+not\s+contain|\bcontains?\s+no|\bno\s+added)\b"
     r"|(?P<contains>\bcontains?)\b",
@@ -91,6 +93,10 @@ def read(text: str) -> Statement:
         names, end, after = _read_list(text, start.end())
         if not names:
             continue
+        if re.match("no", start[0], re.IGNORECASE):
+            # "No added nuts, milk, soy" says nothing about the milk.
+            first_name = _ONE_NAME.search(text, start.end())
+            end = first_name.end()
         if start["may"] or start["free"]:
             if start["may"]:
                 result.may_contain.update(names)

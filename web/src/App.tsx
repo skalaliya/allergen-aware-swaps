@@ -81,8 +81,9 @@ export function App() {
         Made by <a href="https://github.com/skalaliya">Sam Kalaliya</a>.{" "}
         <a href="https://github.com/skalaliya/allergen-aware-swaps">Code and method</a>. Product
         data © <a href="https://openfoodfacts.org">Open Food Facts</a> contributors, under the{" "}
-        <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Your
-        choices stay in this browser.
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. What you
+        avoid and what you paste stay in this browser. No cookies, no analytics.{" "}
+        <a href="https://github.com/skalaliya/allergen-aware-swaps#privacy">Privacy</a>
       </footer>
     </>
   );

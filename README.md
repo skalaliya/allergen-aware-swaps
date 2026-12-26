@@ -8,8 +8,8 @@ project it is **2.8**. It is not zero, and the app never calls a product safe.
 ![The app: a pesto mayonnaise with its milk ingredients marked, and swaps where no milk was found](docs/swap.png)
 
 It is a web app with no server. Somebody's allergies are health information, so the word list, the
-model and the catalogue of 13,492 products all go to the browser, and nothing about the shopper is
-sent anywhere.
+model and the catalogue of 13,492 products all go to the browser. What the shopper avoids is never sent
+anywhere.
 
 ## Does it work?
 
@@ -68,6 +68,17 @@ label reader in TypeScript, and [a test](web/src/parity.test.ts) compares it wit
 400 real labels.
 
 ![Reading a label: hazelnut is misspelled, and only the model notices](docs/label.png)
+
+## Privacy
+
+- What you avoid, search for or paste stays on the page. It is not sent, and it is not saved: closing the
+  tab forgets it.
+- There are no cookies, accounts, analytics or outside scripts. The live site's
+  [Content Security Policy](web/vercel.json) lets the page load files only from its own address, so the
+  browser itself enforces this.
+- One thing does show. Opening a product loads one of 64 data files, each with about 210 products. The host
+  (Vercel) sees that request and the visitor's IP address, as any web host would. It cannot see the
+  product or the allergy.
 
 ## What a review caught
 

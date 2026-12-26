@@ -74,7 +74,7 @@ label reader in TypeScript, and [a test](web/src/parity.test.ts) compares it wit
 - What you avoid, search for or paste stays on the page. It is not sent, and it is not saved: closing the
   tab forgets it.
 - There are no cookies, accounts, analytics or outside scripts. The live site's
-  [Content Security Policy](web/vercel.json) lets the page load files only from its own address, so the
+  [Content Security Policy](vercel.json) lets the page load files only from its own address, so the
   browser itself enforces this.
 - One thing does show. Opening a product loads one of 64 data files, each with about 210 products. The host
   (Vercel) sees that request and the visitor's IP address, as any web host would. It cannot see the

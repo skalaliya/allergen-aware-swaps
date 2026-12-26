@@ -5,6 +5,8 @@ allergy, a similar product is not good enough. On real Australian labels, choosi
 added an allergen that the shopper avoids in **55 of every 1,000 swaps**. With the checks in this
 project it is **2.8**. It is not zero, and the app never calls a product safe.
 
+**[Open the live app](https://allergen-aware-swaps.vercel.app)**
+
 ![The app: a pesto mayonnaise with its milk ingredients marked, and swaps where no milk was found](docs/swap.png)
 
 It is a web app with no server. Somebody's allergies are health information, so the word list, the
